@@ -328,4 +328,41 @@ Python  = 코드로 Kubernetes 제어 및 자동화
 
 > 이 실습은 Kubernetes를 새로 만드는 것이 아니라, 이미 만든 Kubernetes 안의 Pod와 Deployment를 Python 코드로 조회하고 생성하는 과정이다.
 
+---
 
+## 실습 오류와 헷갈린 점
+
+### 1. 전역 Python과 .venv
+
+처음에는 전역 Python 경로에 `kubernetes` 패키지를 설치했다. 강의와 같은 독립 환경을 만들기 위해 프로젝트 안에 `.venv`를 만들고 다시 설치했다.
+
+```text
+전역 Python = 모든 프로젝트가 함께 사용
+.venv       = apiserver-practice 프로젝트 전용 환경
+```
+
+```bash
+python -m venv .venv
+source .venv/Scripts/activate
+python -m pip install kubernetes ipykernel
+```
+
+### 2. 함수 매개변수 이름 불일치
+
+강의 코드의 함수 정의는 `core_v1_api`를 받았지만 호출할 때는 `api_instance`라는 이름을 사용했다.
+
+| 현상 | 원인 | 대응 | 결과 |
+|---|---|---|---|
+| `unexpected keyword argument 'api_instance'` | 함수 정의와 호출의 키워드 이름이 다름 | 함수와 호출을 `api_instance`로 통일 | Pod 목록 조회 가능 |
+
+```python
+def get_pods_by_prefix(api_instance, namespace="default", name_prefix=""):
+    pods = api_instance.list_namespaced_pod(namespace=namespace)
+```
+
+Notebook에서는 함수 셀을 수정한 뒤 그 셀부터 다시 실행해야 새 정의가 반영된다.
+
+### 배운 점
+
+- Python Client는 클러스터를 새로 만드는 것이 아니라 기존 클러스터 내부 자원을 제어한다.
+- Notebook 함수 정의를 수정하면 해당 셀을 다시 실행해야 한다.

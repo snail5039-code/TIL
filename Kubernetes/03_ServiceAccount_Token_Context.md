@@ -318,4 +318,32 @@ kubectl create token practice
 
 > 내 PC의 `kubectl`에 Kubernetes 서버 주소, 서버 확인용 `ca.crt`, 내 로그인용 `TOKEN`을 저장하고 Context로 묶는 과정이다.
 
+---
 
+## 실습 오류와 헷갈린 점
+
+### 1. clusters[0]이 잘못된 API 서버를 선택
+
+강의 환경에는 클러스터가 하나였지만 로컬 kubeconfig에는 여러 클러스터가 있었다. `clusters[0]`이 EC2가 아닌 `127.0.0.1:58584`의 로컬 클러스터를 선택했다.
+
+| 현상 | 원인 | 대응 | 결과 |
+|---|---|---|---|
+| API 호출 `401 Unauthorized` | EC2 TOKEN을 다른 로컬 API 서버에 전송 | 현재 Context만 선택하도록 `--minify` 사용 | EC2 Control Plane 주소 확인 |
+
+```bash
+kubectl config view --raw --minify \
+  -o jsonpath='{.clusters[0].cluster.server}'
+```
+
+TOKEN은 정상이었지만 엉뚱한 서버에 보낸 것이 원인이었다.
+
+### 2. 401 Unauthorized를 TOKEN 문제로 착각
+
+처음에는 `401 Unauthorized`가 TOKEN 자체의 문제라고 생각했다. 하지만 TOKEN 길이는 정상이었고, 요청을 보낸 API 서버 주소가 잘못된 것이 원인이었다.
+
+오류 메시지만 보지 않고 **TOKEN, Context, API 서버 주소를 함께 확인**해야 했다.
+
+### 배운 점
+
+- ServiceAccount TOKEN과 CA 인증서는 역할이 다르다.
+- 여러 kubeconfig 항목이 있으면 `--minify`로 현재 Context를 선택한다.

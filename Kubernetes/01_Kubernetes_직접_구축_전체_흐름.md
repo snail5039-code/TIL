@@ -189,4 +189,65 @@ Pod 네트워크 설치
 
 지금 단계에서는 명령을 외우는 것보다, 각 명령이 위 과정 중 어디에 해당하는지 이해하는 것이 더 중요하다.
 
+---
 
+## 실습 오류와 헷갈린 점
+
+### 1. 기본 서브넷이 없어 EC2 생성 실패
+
+`terraform apply` 중 EC2를 배치할 기본 서브넷을 찾지 못했다.
+
+| 현상 | 원인 | 대응 | 결과 |
+|---|---|---|---|
+| `No subnets found for the default VPC` | 기본 VPC에 기본 서브넷이 없음 | 서울 리전에 기본 서브넷 생성 | 다음 Apply에서 EC2 생성 단계 진행 |
+
+Terraform은 성공한 IAM과 보안 그룹을 state에 기록하므로 앞에서 생성된 자원을 직접 지울 필요가 없었다.
+
+### 2. t3.medium 무료 티어 제한
+
+| 현상 | 원인 | 대응 | 결과 |
+|---|---|---|---|
+| `The specified instance type is not eligible for Free Tier` | 현재 계정에서 `t3.medium` 사용이 제한됨 | `main.tf`의 인스턴스 유형을 `t3.small`로 변경 | 기본 Kubernetes 실습 진행 가능 |
+
+`t3.small`은 최소 수준이므로 Pod를 많이 실행하면 메모리가 부족할 수 있다. 실습이 끝나면 비용 방지를 위해 Terraform 자원을 정리한다.
+
+```bash
+aws-vault exec mfa -- terraform destroy
+```
+
+### 3. conntrack 누락
+
+| 현상 | 원인 | 대응 | 결과 |
+|---|---|---|---|
+| `conntrack not found in system path` | Kubernetes 네트워크 연결 추적 도구가 설치되지 않음 | 모든 노드에 `conntrack` 설치 | kubeadm 사전 검사 통과 |
+
+```bash
+sudo apt install -y conntrack
+```
+
+Control Plane뿐 아니라 Join을 실행하는 Worker에도 설치해야 했다.
+
+### 4. Control Plane과 Worker 버전 불일치
+
+| 현상 | 원인 | 대응 | 결과 |
+|---|---|---|---|
+| Worker Join 실패 | Control Plane은 `v1.31.14`, Worker는 `v1.34.13` | Worker의 kubelet, kubeadm, kubectl을 `v1.31.14`로 맞춤 | Worker Join 성공 |
+
+새 Worker를 참가시킬 때는 Control Plane을 만들 때 사용한 kubeadm 버전과 맞추는 것이 안전하다.
+
+### 5. Worker에서 kubectl 실행 시 localhost 오류
+
+Worker는 클러스터에 정상 참가했지만 관리자 kubeconfig가 없었다. 따라서 `kubectl`이 API 서버를 찾지 못하고 `localhost:8080`으로 요청했다.
+
+```text
+kubeadm join 성공 = Worker 등록 완료
+kubectl 사용 가능 = 별도의 kubeconfig 필요
+```
+
+노드 조회는 Control Plane 또는 kubeconfig를 설정한 로컬 PC에서 실행했다.
+
+### 배운 점
+
+- `terraform init`은 도구 준비이고 `terraform apply`가 실제 AWS 자원을 생성한다.
+- `kubeadm init`은 Control Plane을 만들고 `kubeadm join`은 Worker를 등록한다.
+- Worker를 추가할 때는 Control Plane과 Kubernetes 도구 버전을 맞춘다.

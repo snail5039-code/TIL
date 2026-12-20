@@ -159,4 +159,43 @@ Helm         = Kubernetes 프로그램 설치 도구
 
 이번 실습의 핵심은 **Flannel과 Cilium으로 Pod 네트워크를 직접 구성하고, Hubble로 통신 상태까지 확인해보는 것**이다.
 
+---
 
+## 실습 오류와 헷갈린 점
+
+### 1. kubeadm join이면 Pod 네트워크까지 연결된다고 착각
+
+처음에는 `kubeadm join`으로 서버를 연결하면 Pod 네트워크까지 모두 연결된다고 생각했다. 하지만 서버 등록과 Pod 네트워크 구성은 다른 단계이므로 CNI가 별도로 필요했다.
+
+```text
+kubeadm join = Control Plane과 Worker 서버 연결
+CNI 설치     = 서로 다른 Pod 사이의 네트워크 연결
+```
+
+같은 Pod 안의 컨테이너는 하나의 IP를 공유해 `localhost`로 통신한다. CNI는 서로 다른 Pod, 특히 다른 Worker에 있는 Pod끼리 통신할 길을 만든다.
+
+### 2. Hubble Relay와 UI 준비 실패
+
+| 현상 | 원인 | 대응 | 결과 |
+|---|---|---|---|
+| Hubble Relay `0/1`, UI `1/2` | Cilium Agent와 내부 DNS가 준비되기 전에 Hubble이 연결 시도 | Endpoint와 Cilium 설정 확인 후 Hubble Deployment 재시작 | Relay `1/1`, UI `2/2` Running |
+
+```bash
+kubectl -n kube-system rollout restart deployment/hubble-relay deployment/hubble-ui
+cilium status --wait
+```
+
+Cilium 핵심 네트워크가 정상이고 Hubble만 실패했다면 클러스터 전체를 다시 만들 필요는 없었다.
+
+### 3. system과 kube-system
+
+Kubernetes 핵심 Pod가 들어 있는 네임스페이스의 정확한 이름은 `kube-system`이다.
+
+```bash
+kubectl get pods -n kube-system
+```
+
+### 배운 점
+
+- CNI는 서로 다른 Pod 사이의 네트워크를 구성한다.
+- Cilium과 Hubble은 핵심 네트워크와 관찰 기능을 나눠 확인해야 한다.
