@@ -2,7 +2,7 @@
 
 ## 한 줄 요약
 
-> **EKS는 AWS가 컨트롤 플레인을 대신 관리해 주는 Kubernetes 서비스다.**  
+> **EKS는 AWS가 컨트롤 플레인을 대신 관리해 주는 Kubernetes 서비스다.**
 > 우리는 Pod를 실행할 컴퓨터를 EC2 노드 또는 Fargate로 준비하면 된다.
 
 ---
@@ -415,6 +415,5 @@ AWS Load Balancer
 - [EKS Access Entries](https://docs.aws.amazon.com/eks/latest/userguide/access-entries.html)
 - [Amazon Linux 2023 EKS 노드 초기화](https://docs.aws.amazon.com/eks/latest/userguide/al2023.html)
 - [EKS Optimized AMI 빌드 구성](https://docs.aws.amazon.com/eks/latest/userguide/eks-ami-build-scripts.html)
-
 
 
