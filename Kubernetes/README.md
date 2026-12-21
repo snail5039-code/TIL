@@ -9,6 +9,7 @@ Kubernetes 직접 구축 실습에서 배운 내용을 주제별로 정리한다
 2. [CNI · Flannel · Cilium](./02_CNI_Flannel_Cilium.md) — CNI·Hubble 오류 포함
 3. [ServiceAccount · Token · Context](./03_ServiceAccount_Token_Context.md) — 인증·Context 오류 포함
 4. [Python으로 kube-apiserver 제어](./04_Python_Kube_APIServer_제어.md) — Python Client 오류 포함
+5. [AWS EKS 쉽게 이해하기](./05_AWS_EKS_쉽게_이해하기.md) — Node Group·Fargate·CNI·CSI·IAM·클러스터 조인
 
 ## 전체 실습 흐름
 
