@@ -13,6 +13,8 @@ Kubernetes 직접 구축 실습에서 배운 내용을 주제별로 정리한다
 6. [EKS 클러스터 구축 실습](./06_EKS_클러스터_구축_실습.md) — 생성 순서·네트워크·베스천·인증 오류·강의와 실습 차이
 7. [VPC CNI와 EKS 네트워킹](./07_VPC_CNI와_EKS_네트워킹.md) — ENI·보조 IP·CIDR·ipamd·Pod 수 제한
 8. [Pod 권한관리와 EKS Pod Identity](./08_Pod_권한관리와_EKS_Pod_Identity.md) — IAM 역할·ServiceAccount·Association·Agent·RBAC 차이
+9. [kube-proxy와 netfilter 트래픽 관리](./09_kube-proxy와_netfilter_트래픽_관리.md) — Service·Endpoint·iptables·IPVS·DNAT
+10. [Kubernetes Ingress와 Istio 설정](./10_Kubernetes_Ingress와_Istio_설정.md) — Ingress Controller·nip.io·Gateway·VirtualService
 
 ## 전체 실습 흐름
 
