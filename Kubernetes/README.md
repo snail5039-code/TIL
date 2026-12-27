@@ -16,6 +16,7 @@ Kubernetes 직접 구축 실습에서 배운 내용을 주제별로 정리한다
 9. [kube-proxy와 netfilter 트래픽 관리](./09_kube-proxy와_netfilter_트래픽_관리.md) — Service·Endpoint·iptables·IPVS·DNAT
 10. [Kubernetes Ingress와 Istio 설정](./10_Kubernetes_Ingress와_Istio_설정.md) — Ingress Controller·nip.io·Gateway·VirtualService
 11. [Kubernetes DNS와 CoreDNS 동작방식](./11_Kubernetes_DNS와_CoreDNS_동작방식.md) — FQDN·CoreDNS·resolv.conf·ndots·dnsPolicy
+12. [Kubernetes Service 오브젝트와 로드밸런서](./12_Kubernetes_Service_오브젝트와_로드밸런서.md) — ClusterIP·NodePort·LoadBalancer·CLB/NLB·iptables DNAT·Terraform 삭제 순서
 
 ## 전체 실습 흐름
 
