@@ -21,6 +21,7 @@ Kubernetes 직접 구축 실습에서 배운 내용을 주제별로 정리한다
 14. [Kubernetes Storage와 CSI Driver](./14_Kubernetes_Storage와_CSI_Driver.md) — Volume·PV/PVC·라이프사이클·CSI 구성요소·EBS AZ 제약·WaitForFirstConsumer
 15. [Pod 라이프사이클 관리와 Graceful Shutdown 실습](./15_Pod_라이프사이클_관리와_Graceful_Shutdown.md) — Phase·SIGTERM·Graceful Shutdown·Startup/Readiness/Liveness Probe·무중단 교체 원리
 16. [labelSelector와 Node Affinity를 활용한 노드 선택 및 스케줄링](./16_labelSelector와_Node_Affinity_스케줄링.md) — Labels/Selector·nodeSelector·Node/Pod Affinity·Anti-Affinity·Redis RDB/AOF·MySQL 환경변수 오류
+17. [컨테이너 리소스 관리와 HPA · VPA 오토스케일링](./17_컨테이너_리소스와_HPA_VPA_오토스케일링.md) — Request/Limit·cgroup·QoS·OOMKilled·Metrics Server·HPA/VPA·삭제 정리
 
 ## 전체 실습 흐름
 
