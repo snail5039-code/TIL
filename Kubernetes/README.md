@@ -23,6 +23,7 @@ Kubernetes 직접 구축 실습에서 배운 내용을 주제별로 정리한다
 16. [labelSelector와 Node Affinity를 활용한 노드 선택 및 스케줄링](./16_labelSelector와_Node_Affinity_스케줄링.md) — Labels/Selector·nodeSelector·Node/Pod Affinity·Anti-Affinity·Redis RDB/AOF·MySQL 환경변수 오류
 17. [컨테이너 리소스 관리와 HPA · VPA 오토스케일링](./17_컨테이너_리소스와_HPA_VPA_오토스케일링.md) — Request/Limit·cgroup·QoS·OOMKilled·Metrics Server·HPA/VPA·삭제 정리
 18. [NetworkPolicy를 통한 네트워크 보안 정책 설정](./18_NetworkPolicy_네트워크_보안_정책_설정.md) — 화이트리스트·default-deny-all·allow-nginx-access·OR 결합·busybox 일회용 검증·네임스페이스 정리
+19. [Dynamic Admission Controller와 Webhook 보안·정책 관리](./19_Dynamic_Admission_Controller와_Webhook.md) — AdmissionReview·Validating/Mutating Webhook·TLS 인증서·ca.crt 복구
 
 ## 전체 실습 흐름
 
