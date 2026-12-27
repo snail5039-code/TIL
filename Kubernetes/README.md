@@ -17,6 +17,7 @@ Kubernetes 직접 구축 실습에서 배운 내용을 주제별로 정리한다
 10. [Kubernetes Ingress와 Istio 설정](./10_Kubernetes_Ingress와_Istio_설정.md) — Ingress Controller·nip.io·Gateway·VirtualService
 11. [Kubernetes DNS와 CoreDNS 동작방식](./11_Kubernetes_DNS와_CoreDNS_동작방식.md) — FQDN·CoreDNS·resolv.conf·ndots·dnsPolicy
 12. [Kubernetes Service 오브젝트와 로드밸런서](./12_Kubernetes_Service_오브젝트와_로드밸런서.md) — ClusterIP·NodePort·LoadBalancer·CLB/NLB·iptables DNAT·Terraform 삭제 순서
+13. [AWS ALB Controller와 Ingress 설정](./13_AWS_ALB_Controller와_Ingress_설정.md) — Instance/IP 모드·서브넷 태그·Helm·Pod Identity·IngressGroup·Webhook
 
 ## 전체 실습 흐름
 
