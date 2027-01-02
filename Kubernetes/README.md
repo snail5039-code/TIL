@@ -27,6 +27,8 @@ Kubernetes 직접 구축 실습에서 배운 내용을 주제별로 정리한다
 20. [Custom Resource(CR/CRD)와 Operator 패턴 활용](./20_Custom_Resource와_Operator_패턴.md) — CRD 스키마·Kopf 프레임워크·FastApp Operator·RBAC·삭제 순서
 21. [crictl을 활용한 컨테이너 제어 및 장애 디버깅](./21_crictl_컨테이너_제어_및_디버깅.md) — containerd endpoint·ps/pods/inspect·/proc 분석·etcdctl 추출·distroless 주의
 22. [CI/CD 개념과 GitHub Actions 기초 실습](./22_CICD_개념과_GitHub_Actions_기초.md) — SDLC·CI/CD 도구 비교·Event/Runner/Job/Step/Action·push/pull_request·Fork Actions 활성화
+23. [테스트 코드 작성과 단위·통합 테스트 실습](./23_테스트_코드_작성과_단위_통합_테스트_실습.md) — 단위/통합 테스트·Java Gradle/JUnit 5/JaCoCo·Python venv/pytest·실행/경로 오류 해결
+24. [GitHub Actions CI 파이프라인과 Codecov · Docker Hub 연동 실습](./24_GitHub_Actions_CI_파이프라인_Codecov_Docker_Hub.md) — .gitignore/저장소 정리·Docker Hub/Codecov Secrets·java-ci/python-ci·멀티플랫폼 이미지 빌드·CI/CD 구분
 
 ## 전체 실습 흐름
 
