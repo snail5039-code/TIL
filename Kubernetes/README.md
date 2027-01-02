@@ -25,6 +25,7 @@ Kubernetes 직접 구축 실습에서 배운 내용을 주제별로 정리한다
 18. [NetworkPolicy를 통한 네트워크 보안 정책 설정](./18_NetworkPolicy_네트워크_보안_정책_설정.md) — 화이트리스트·default-deny-all·allow-nginx-access·OR 결합·busybox 일회용 검증·네임스페이스 정리
 19. [Dynamic Admission Controller와 Webhook 보안·정책 관리](./19_Dynamic_Admission_Controller와_Webhook.md) — AdmissionReview·Validating/Mutating Webhook·TLS 인증서·ca.crt 복구
 20. [Custom Resource(CR/CRD)와 Operator 패턴 활용](./20_Custom_Resource와_Operator_패턴.md) — CRD 스키마·Kopf 프레임워크·FastApp Operator·RBAC·삭제 순서
+21. [crictl을 활용한 컨테이너 제어 및 장애 디버깅](./21_crictl_컨테이너_제어_및_디버깅.md) — containerd endpoint·ps/pods/inspect·/proc 분석·etcdctl 추출·distroless 주의
 
 ## 전체 실습 흐름
 
